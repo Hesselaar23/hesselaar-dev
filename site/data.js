@@ -1,14 +1,11 @@
 // Edit this file to add projects or bury new ones.
 
-export const DISCORD_INVITE = 'https://discord.gg/zAYpdK4Dpf';
-
 export const works = [
   {
     name: 'safety-inspector',
     description:
       'Discord bot for Riftbound Group Haarlem: levels, moderation and logs. Runs 24/7 on a box in my house.',
     links: [
-      { label: 'join the discord', href: DISCORD_INVITE },
       { label: 'dashboard – soon', href: null },
     ],
     status: true,
