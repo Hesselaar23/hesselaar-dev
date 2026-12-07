@@ -1,6 +1,6 @@
 // Edit this file to add projects or bury new ones.
 
-export const DISCORD_INVITE = 'https://discord.gg/PLACEHOLDER';
+export const DISCORD_INVITE = 'https://discord.gg/zAYpdK4Dpf';
 
 export const works = [
   {
