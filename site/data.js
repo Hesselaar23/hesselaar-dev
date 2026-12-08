@@ -6,7 +6,7 @@ export const works = [
     description:
       'Discord bot for Riftbound Group Haarlem: levels, moderation and logs. Runs 24/7 on a box in my house.',
     links: [
-      { label: 'dashboard – soon', href: null },
+      { label: 'dashboard', href: 'https://dashboard.hesselaar.dev' },
     ],
     status: true,
   },
