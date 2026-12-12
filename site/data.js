@@ -28,13 +28,21 @@ export const works = [
     ],
     status: true,
   },
+  {
+    name: 'solowms',
+    description:
+      'Warehouse management for one-person shops: stock per shelf, orders and picking from your phone, even offline. A free proof of concept.',
+    links: [
+      { label: 'site', href: 'https://solowms.com' },
+    ],
+    status: true,
+  },
 ];
 
 export const graveyard = [
   { name: 'flipper-pokemon', epitaph: 'Pokémon Red on a Flipper Zero. Professor Oak is still waiting.' },
   { name: 'riftbound', epitaph: 'A Riftbound game in Godot. Shuffled the deck, never dealt a hand.' },
   { name: 'riftbound-counter', epitaph: 'Written in C. Counted to zero, then stopped.' },
-  { name: 'solowms', epitaph: 'A warehouse system for one. The warehouse remained empty.' },
   { name: 'space-rocks', epitaph: 'Shot for the stars. Hit a rock.' },
   { name: 'naruto-blazing-rebirth', epitaph: 'Believe it! It did not get reborn.' },
 ];
