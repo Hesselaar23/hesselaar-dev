@@ -1,8 +1,8 @@
-// Cloudflare Workers config: serve the static files in ./site (no build step).
+// Cloudflare Workers config: serve the Vite build output in ./dist.
 {
   "name": "hesselaar-dev",
   "compatibility_date": "2026-12-01",
   "assets": {
-    "directory": "./site"
+    "directory": "./dist"
   }
 }
