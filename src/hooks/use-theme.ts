@@ -2,8 +2,25 @@ import { useCallback, useEffect, useState } from 'react'
 
 export type Theme = 'light' | 'dark'
 
+// localStorage can throw (blocked site data, private modes): never let that break the page.
+function readStored(): string | null {
+  try {
+    return localStorage.getItem('theme')
+  } catch {
+    return null
+  }
+}
+
+function store(theme: Theme) {
+  try {
+    localStorage.setItem('theme', theme)
+  } catch {
+    // choice just isn't remembered
+  }
+}
+
 function initialTheme(): Theme {
-  const stored = localStorage.getItem('theme')
+  const stored = readStored()
   if (stored === 'light' || stored === 'dark') return stored
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
@@ -17,11 +34,9 @@ export function useTheme(): { theme: Theme; toggle: () => void } {
   }, [theme])
 
   const toggle = useCallback(() => {
-    setTheme((t) => {
-      const next = t === 'dark' ? 'light' : 'dark'
-      localStorage.setItem('theme', next)
-      return next
-    })
+    const next: Theme = document.documentElement.classList.contains('dark') ? 'light' : 'dark'
+    store(next)
+    setTheme(next)
   }, [])
 
   return { theme, toggle }

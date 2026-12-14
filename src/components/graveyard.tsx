@@ -14,8 +14,8 @@ export function Graveyard({ graves }: { graves: Grave[] }) {
           <Fragment key={g.name}>
             {i > 0 && <Separator />}
             <li className="flex flex-col gap-1 py-3 sm:flex-row sm:gap-4">
-              <span className="shrink-0 font-mono text-sm sm:w-52">{g.name}</span>
-              <span className="text-sm text-muted-foreground break-words">{g.epitaph}</span>
+              <span className="min-w-0 font-mono text-sm [overflow-wrap:anywhere] sm:w-52 sm:shrink-0">{g.name}</span>
+              <span className="min-w-0 text-sm text-muted-foreground [overflow-wrap:anywhere]">{g.epitaph}</span>
             </li>
           </Fragment>
         ))}

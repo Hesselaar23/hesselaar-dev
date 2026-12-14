@@ -40,3 +40,26 @@ test('defaults to light when system is light and nothing stored', () => {
   expect(result.current.theme).toBe('light')
   expect(localStorage.getItem('theme')).toBeNull()
 })
+
+function stubThrowingStorage() {
+  vi.stubGlobal('localStorage', {
+    getItem() { throw new DOMException('blocked', 'SecurityError') },
+    setItem() { throw new DOMException('blocked', 'SecurityError') },
+    clear() {},
+  })
+}
+
+test('blocked storage on read falls back to system preference', () => {
+  stubThrowingStorage()
+  stubSystemDark(true)
+  const { result } = renderHook(() => useTheme())
+  expect(result.current.theme).toBe('dark')
+})
+
+test('blocked storage on write still toggles', () => {
+  stubThrowingStorage()
+  const { result } = renderHook(() => useTheme())
+  act(() => result.current.toggle())
+  expect(result.current.theme).toBe('dark')
+  expect(document.documentElement.classList.contains('dark')).toBe(true)
+})
