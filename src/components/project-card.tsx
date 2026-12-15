@@ -11,7 +11,7 @@ export function ProjectCard({ work, status }: { work: Work; status: Status }) {
       <CardHeader className="min-w-0">
         <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
           <h3 className="min-w-0 font-semibold leading-snug tracking-tight [overflow-wrap:anywhere]">{work.name}</h3>
-          {work.status && <StatusBadge status={status} />}
+          {work.check && <StatusBadge status={status} />}
         </div>
       </CardHeader>
       <CardContent className="min-w-0 flex-1">

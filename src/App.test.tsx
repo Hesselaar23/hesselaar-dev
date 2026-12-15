@@ -43,17 +43,26 @@ test('external links open in a new tab safely', () => {
   }
 })
 
-test('bot online shows Online badge on the status project only', async () => {
-  stubFetch(ok({ members: [{ username: 'Safety Inspector' }] }))
+test('every checked project shows its own status from /api/status', async () => {
+  stubFetch(ok({ 'safety-inspector': 'online', 'riftbound-regionals': 'offline', 'forbo-runners': 'online', solowms: 'online' }))
+  render(<App />)
+  expect(await screen.findByText('Offline')).toBeInTheDocument()
+  expect(screen.getAllByText('Online')).toHaveLength(3)
+  expect(screen.getAllByText(/^(Online|Offline|Status unknown)$/)).toHaveLength(works.filter((w) => w.check).length)
+  expect(fetch).toHaveBeenCalledWith('/api/status', expect.anything())
+})
+
+test('a project missing from the status answer shows Status unknown', async () => {
+  stubFetch(ok({ 'safety-inspector': 'online' }))
   render(<App />)
   expect(await screen.findByText('Online')).toBeInTheDocument()
-  expect(screen.getAllByText(/^(Online|Offline|Status unknown)$/)).toHaveLength(works.filter((w) => w.status).length)
+  expect(screen.getAllByText('Status unknown')).toHaveLength(works.filter((w) => w.check).length - 1)
 })
 
 test('fetch failure shows Status unknown', async () => {
   stubFetch(() => Promise.reject(new Error('network')))
   render(<App />)
-  expect(await screen.findByText('Status unknown')).toBeInTheDocument()
+  expect(await screen.findAllByText('Status unknown')).toHaveLength(works.filter((w) => w.check).length)
   expect(screen.queryByText('Online')).not.toBeInTheDocument()
 })
 

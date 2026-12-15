@@ -1,8 +1,13 @@
-// Cloudflare Workers config: serve the Vite build output in ./dist.
+// Cloudflare Workers config: serve the Vite build output in ./dist, plus /api/status from src/worker.ts.
 {
   "name": "hesselaar-dev",
+  "main": "src/worker.ts",
   "compatibility_date": "2026-12-01",
+  // Status checks fetch other sites on this account (riftbound.hesselaar.dev); go over the public internet.
+  "compatibility_flags": ["global_fetch_strictly_public"],
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
   }
 }
